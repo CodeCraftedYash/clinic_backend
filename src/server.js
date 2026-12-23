@@ -1,6 +1,6 @@
 const app = require('./app');
 const env = require('./config/env');
-const pool = require('./config/db');
+const prisma = require('./config/db');
 
 const server = app.listen(env.PORT, () => {
   console.log(`Server listening at http://localhost:${env.PORT}`);
@@ -20,12 +20,12 @@ function shutdown() {
       process.exitCode = 1;
     }
 
-    pool.end()
+    prisma.$disconnect()
       .then(() => {
-        console.log('Server and database pool closed');
+        console.log('Server and database connection closed');
       })
-      .catch((poolError) => {
-        console.error('Error closing database pool:', poolError);
+      .catch((prismaError) => {
+        console.error('Error closing database connection:', prismaError);
         process.exitCode = 1;
       });
   });
