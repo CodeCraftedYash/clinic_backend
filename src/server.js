@@ -1,6 +1,6 @@
-const app = require('./app');
-const env = require('./config/env');
-const prisma = require('./config/db');
+import app from './app.js';
+import env from './config/env.js';
+import prisma from './config/db.js';
 
 const server = app.listen(env.PORT, () => {
   console.log(`Server listening at http://localhost:${env.PORT}`);
@@ -33,3 +33,5 @@ function shutdown() {
 
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
+
+export default server;
