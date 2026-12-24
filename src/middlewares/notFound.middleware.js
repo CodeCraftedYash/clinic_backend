@@ -1,7 +1,7 @@
-const ApiResponse = require('../shared/utils/apiResponse');
+import ApiResponse from '../shared/utils/apiResponse.js';
 
 function notFoundMiddleware(req, res) {
   res.status(404).json(ApiResponse.error('NOT_FOUND', 'Route not found'));
 }
 
-module.exports = notFoundMiddleware;
+export default notFoundMiddleware;

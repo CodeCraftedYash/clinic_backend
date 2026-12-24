@@ -1,5 +1,5 @@
-const AppError = require('../shared/errors/AppError');
-const ApiResponse = require('../shared/utils/apiResponse');
+import AppError from '../shared/errors/AppError.js';
+import ApiResponse from '../shared/utils/apiResponse.js';
 
 function errorMiddleware(err, req, res, next) {
   if (res.headersSent) {
@@ -18,4 +18,6 @@ function errorMiddleware(err, req, res, next) {
   );
 }
 
-module.exports = { errorMiddleware };
+export { errorMiddleware };
+
+export default { errorMiddleware };
