@@ -1,4 +1,4 @@
-const AppError = require('./AppError');
+import AppError from './AppError.js';
 
 class BadRequestError extends AppError {
   constructor(message = 'Bad request') {
@@ -36,7 +36,7 @@ class InternalServerError extends AppError {
   }
 }
 
-module.exports = {
+const HttpErrors = {
   BadRequestError,
   UnauthorizedError,
   ForbiddenError,
@@ -44,3 +44,14 @@ module.exports = {
   ConflictError,
   InternalServerError,
 };
+
+export {
+  BadRequestError,
+  UnauthorizedError,
+  ForbiddenError,
+  NotFoundError,
+  ConflictError,
+  InternalServerError,
+};
+
+export default HttpErrors;
