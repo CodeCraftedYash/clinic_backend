@@ -1,10 +1,13 @@
-const express = require('express');
-const cors = require('cors');
-const prisma = require('./config/db');
-const ApiResponse = require('./shared/utils/apiResponse');
-const { InternalServerError } = require('./shared/errors/HttpErrors');
-const notFoundMiddleware = require('./middlewares/notFound.middleware');
-const { errorMiddleware } = require('./middlewares/error.middleware');
+import express from 'express';
+import cors from 'cors';
+import prisma from './config/db.js';
+import ApiResponse from './shared/utils/apiResponse.js';
+import HttpErrors from './shared/errors/HttpErrors.js';
+import notFoundMiddleware from './middlewares/notFound.middleware.js';
+import errorMiddlewareModule from './middlewares/error.middleware.js';
+
+const { InternalServerError } = HttpErrors;
+const { errorMiddleware } = errorMiddlewareModule;
 
 const app = express();
 
@@ -23,4 +26,4 @@ app.get('/health', async (req, res) => {
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 
-module.exports = app;
+export default app;
